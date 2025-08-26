@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindly - Keseimbangan Digital Anda</title>
+    
+    <!-- Link to External CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons for UI -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body class="bg-slate-50 antialiased">
+
+    <!-- Main container for the mobile app -->
+    <div id="app-container" class="max-w-md mx-auto h-screen bg-white shadow-2xl flex flex-col relative overflow-hidden">
+
+        <!-- Splash Screen -->
+        <div id="splash-screen" class="absolute inset-0 bg-sky-500 flex flex-col items-center justify-center z-50 transition-opacity duration-500">
+            <i class="ph-bold ph-brain text-white text-8xl"></i>
+            <h1 class="text-4xl font-bold text-white mt-4">Mindly</h1>
+            <p class="text-white/80 mt-2">Menemukan Keseimbangan Digital Anda</p>
+        </div>
+
+        <!-- Main Content (Initially hidden) -->
+        <main id="main-content" class="flex-grow overflow-y-auto no-scrollbar pb-20 hidden">
+            <!-- Home Page -->
+            <div id="page-home" class="p-6 page-active">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="text-2xl font-bold text-slate-800">Selamat Datang!</h1>
+                        <p class="text-slate-500">Semoga harimu menyenangkan.</p>
+                    </div>
+                    <div class="w-12 h-12 bg-slate-200 rounded-full">
+                        <img src="https://placehold.co/48x48/E0F2FE/3B82F6?text=U" alt="User Avatar" class="rounded-full w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-sky-500 text-white rounded-2xl p-6 shadow-lg shadow-sky-200">
+                    <h2 class="font-bold text-lg">Kutipan Hari Ini</h2>
+                    <p class="mt-2 text-sky-100">"Istirahat bukanlah tanda menyerah, melainkan bagian dari proses untuk menjadi lebih kuat."</p>
+                </div>
+
+                <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Artikel untuk Anda</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center bg-slate-100 p-4 rounded-xl">
+                        <img src="https://placehold.co/64x64/A5F3FC/0891B2?text=Mind" alt="Article thumbnail" class="w-16 h-16 rounded-lg object-cover">
+                        <div class="ml-4">
+                            <h4 class="font-semibold text-slate-700">Manfaat Meditasi Singkat</h4>
+                            <p class="text-sm text-slate-500">5 menit untuk ketenangan pikiran.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center bg-slate-100 p-4 rounded-xl">
+                        <img src="https://placehold.co/64x64/BEF264/3F6212?text=Sleep" alt="Article thumbnail" class="w-16 h-16 rounded-lg object-cover">
+                        <div class="ml-4">
+                            <h4 class="font-semibold text-slate-700">Tips Tidur Nyenyak</h4>
+                            <p class="text-sm text-slate-500">Perbaiki kualitas istirahat Anda.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen Time Tracker Page -->
+            <div id="page-tracker" class="p-6 hidden">
+                <h1 class="text-2xl font-bold text-slate-800">Waktu Layar</h1>
+                <p class="text-slate-500">Lacak penggunaan dan perasaan Anda.</p>
+                <div class="mt-8 text-center bg-sky-100 border border-sky-200 p-8 rounded-2xl">
+                    <p class="text-slate-600">Total Penggunaan Hari Ini</p>
+                    <h2 id="screen-time-display" class="text-5xl font-bold text-sky-600 my-2">0j 0m</h2>
+                    <p class="text-sm text-slate-500">Data disimulasikan untuk demo.</p>
+                </div>
+                <button id="emotional-insight-btn" class="w-full bg-sky-500 text-white font-semibold py-4 rounded-xl mt-8 shadow-lg shadow-sky-200 hover:bg-sky-600 transition-colors">
+                    Bagaimana Perasaan Anda?
+                </button>
+            </div>
+
+            <!-- Mood Tracker Page -->
+            <div id="page-mood" class="p-6 hidden">
+                <h1 class="text-2xl font-bold text-slate-800">Catatan Suasana Hati</h1>
+                <p class="text-slate-500">Bagaimana perasaanmu hari ini?</p>
+                <div class="mt-8 grid grid-cols-5 gap-4">
+                    <button data-mood="Sangat Senang" class="mood-btn flex flex-col items-center space-y-2 p-2 rounded-lg hover:bg-slate-100 transition-colors">
+                        <span class="text-5xl">😄</span>
+                        <span class="text-xs text-slate-600">Sangat Senang</span>
+                    </button>
+                    <button data-mood="Senang" class="mood-btn flex flex-col items-center space-y-2 p-2 rounded-lg hover:bg-slate-100 transition-colors">
+                        <span class="text-5xl">😊</span>
+                        <span class="text-xs text-slate-600">Senang</span>
+                    </button>
+                    <button data-mood="Biasa Saja" class="mood-btn flex flex-col items-center space-y-2 p-2 rounded-lg hover:bg-slate-100 transition-colors">
+                        <span class="text-5xl">😐</span>
+                        <span class="text-xs text-slate-600">Biasa Saja</span>
+                    </button>
+                    <button data-mood="Sedih" class="mood-btn flex flex-col items-center space-y-2 p-2 rounded-lg hover:bg-slate-100 transition-colors">
+                        <span class="text-5xl">😔</span>
+                        <span class="text-xs text-slate-600">Sedih</span>
+                    </button>
+                    <button data-mood="Marah" class="mood-btn flex flex-col items-center space-y-2 p-2 rounded-lg hover:bg-slate-100 transition-colors">
+                        <span class="text-5xl">😠</span>
+                        <span class="text-xs text-slate-600">Marah</span>
+                    </button>
+                </div>
+                <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Riwayat Mood</h3>
+                <div id="mood-history" class="space-y-3">
+                    <!-- Mood history will be dynamically inserted here -->
+                    <p class="text-center text-slate-400">Belum ada catatan mood hari ini.</p>
+                </div>
+            </div>
+
+            <!-- Focus Mode Page -->
+            <div id="page-focus" class="p-6 hidden">
+                <div id="focus-setup">
+                    <h1 class="text-2xl font-bold text-slate-800">Mode Fokus</h1>
+                    <p class="text-slate-500">Atur waktu istirahat dari gangguan.</p>
+                    <div class="mt-8 grid grid-cols-2 gap-4">
+                        <button class="focus-time-btn bg-slate-100 p-4 rounded-xl text-slate-700 font-semibold" data-time="3600">1 Jam</button>
+                        <button class="focus-time-btn bg-slate-100 p-4 rounded-xl text-slate-700 font-semibold" data-time="7200">2 Jam</button>
+                        <button class="focus-time-btn bg-slate-100 p-4 rounded-xl text-slate-700 font-semibold" data-time="86400">1 Hari</button>
+                        <button class="focus-time-btn bg-slate-100 p-4 rounded-xl text-slate-700 font-semibold" data-time="custom">Kustom</button>
+                    </div>
+                     <input type="number" id="custom-time-input" placeholder="Masukkan menit" class="hidden w-full mt-4 p-3 border rounded-lg">
+                    <button id="start-focus-btn" class="w-full bg-blue-600 text-white font-semibold py-4 rounded-xl mt-8 shadow-lg shadow-blue-200 hover:bg-blue-700 transition-colors">
+                        Mulai Fokus
+                    </button>
+                </div>
+                <div id="focus-active" class="hidden h-full flex flex-col items-center justify-center text-center gradient-bg-focus">
+                     <i class="ph-bold ph-hourglass-high text-white text-6xl"></i>
+                    <h2 class="text-3xl font-bold text-white mt-4">Tetap Fokus</h2>
+                    <p id="focus-timer" class="text-6xl font-bold text-white my-8">01:00:00</p>
+                    <button id="stop-focus-btn" class="bg-red-500/80 text-white font-semibold py-3 px-8 rounded-xl hover:bg-red-600 transition-colors">
+                        Hentikan Sesi
+                    </button>
+                </div>
+            </div>
+
+            <!-- Community Page -->
+            <div id="page-community" class="hidden">
+                 <div class="p-6">
+                    <h1 class="text-2xl font-bold text-slate-800">Komunitas</h1>
+                    <p class="text-slate-500">Berbagi cerita secara anonim.</p>
+                </div>
+                <div id="community-feed" class="px-6 space-y-4 overflow-y-auto h-[calc(100vh-220px)] no-scrollbar">
+                    <!-- Community posts will be dynamically inserted here -->
+                </div>
+                <div class="absolute bottom-20 right-6">
+                    <button id="add-post-btn" class="bg-sky-500 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-xl hover:bg-sky-600 transition-transform transform hover:scale-110">
+                        <i class="ph-bold ph-plus text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Panic Button Page -->
+            <div id="page-panic" class="p-6 flex flex-col items-center justify-center h-full text-center">
+                 <h1 class="text-2xl font-bold text-red-600">Butuh Bantuan?</h1>
+                 <p class="text-slate-500 mt-2 mb-12">Tekan tombol di bawah jika Anda merasa cemas atau panik.</p>
+                 <button id="panic-button-trigger" class="w-48 h-48 bg-red-500 text-white rounded-full flex flex-col items-center justify-center shadow-2xl shadow-red-300 animate-pulse-custom">
+                     <i class="ph-bold ph-siren text-5xl"></i>
+                     <span class="text-2xl font-bold mt-2">PANIK</span>
+                 </button>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation Bar -->
+        <nav id="bottom-nav" class="absolute bottom-0 left-0 right-0 bg-white/80 backdrop-blur-sm border-t border-slate-200 h-20 flex justify-around items-center hidden">
+            <button class="nav-btn p-2 text-sky-500" data-page="home">
+                <i class="ph-bold ph-house text-3xl"></i>
+                <span class="text-xs font-semibold">Home</span>
+            </button>
+            <button class="nav-btn p-2 text-slate-400" data-page="tracker">
+                <i class="ph-fill ph-chart-pie-slice text-3xl"></i>
+                <span class="text-xs font-semibold">Lacak</span>
+            </button>
+            <button class="nav-btn p-2 text-slate-400" data-page="mood">
+                <i class="ph-fill ph-smiley text-3xl"></i>
+                <span class="text-xs font-semibold">Mood</span>
+            </button>
+            <button class="nav-btn p-2 text-slate-400" data-page="focus">
+                <i class="ph-fill ph-hourglass text-3xl"></i>
+                <span class="text-xs font-semibold">Fokus</span>
+            </button>
+             <button class="nav-btn p-2 text-slate-400" data-page="community">
+                <i class="ph-fill ph-users-three text-3xl"></i>
+                <span class="text-xs font-semibold">Komunitas</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Modals -->
+    <!-- Emotional Insight Modal -->
+    <div id="emotional-insight-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center p-6 z-40 hidden">
+        <div class="bg-white rounded-2xl p-6 w-full max-w-sm text-center">
+            <h2 class="text-xl font-bold text-slate-800">Waktu Layar Anda</h2>
+            <p class="text-slate-600 my-4">Anda telah menggunakan ponsel selama <strong id="modal-screen-time">5 jam 12 menit</strong> hari ini. Bagaimana perasaan Anda saat ini?</p>
+            <textarea id="feeling-textarea" class="w-full h-24 p-3 border rounded-lg bg-slate-50" placeholder="Tuliskan perasaan Anda..."></textarea>
+            <button id="submit-feeling-btn" class="w-full bg-sky-500 text-white font-semibold py-3 rounded-xl mt-4">Simpan</button>
+            <button id="close-insight-modal-btn" class="w-full text-slate-500 font-semibold py-2 mt-2">Tutup</button>
+        </div>
+    </div>
+    
+    <!-- Panic Button Modal -->
+    <div id="panic-modal" class="fixed inset-0 bg-blue-900/90 flex flex-col items-center justify-center p-6 z-40 hidden text-white text-center">
+        <div id="breathing-exercise">
+            <h2 class="text-3xl font-bold">Tenang, Tarik Napas...</h2>
+            <div class="w-40 h-40 border-4 border-white rounded-full my-10 mx-auto flex items-center justify-center transition-transform duration-3000 ease-in-out" id="breathing-circle">
+                <p id="breathing-instruction" class="text-xl font-semibold">Mulai</p>
+            </div>
+            <p class="text-lg">Ikuti instruksi dan fokus pada pernapasan Anda.</p>
+            <button id="close-panic-modal-btn" class="mt-12 bg-white/20 py-3 px-8 rounded-full">Saya Merasa Lebih Baik</button>
+        </div>
+    </div>
+
+    <!-- Add Community Post Modal -->
+    <div id="add-post-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center p-6 z-40 hidden">
+        <div class="bg-white rounded-2xl p-6 w-full max-w-sm">
+            <h2 class="text-xl font-bold text-slate-800">Buat Postingan Anonim</h2>
+            <p class="text-slate-500 text-sm mt-1">Cerita Anda akan dibagikan tanpa identitas.</p>
+            <textarea id="post-textarea" class="w-full h-32 p-3 border rounded-lg bg-slate-50 mt-4" placeholder="Tuliskan apa yang Anda rasakan..."></textarea>
+            <div class="flex gap-4 mt-4">
+                <button id="cancel-post-btn" class="w-full text-slate-600 font-semibold py-3 rounded-xl bg-slate-200">Batal</button>
+                <button id="submit-post-btn" class="w-full bg-sky-500 text-white font-semibold py-3 rounded-xl">Kirim</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link to External JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
